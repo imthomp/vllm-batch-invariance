@@ -1,0 +1,645 @@
+{
+ "reference": "h200",
+ "comparisons": [
+  {
+   "lp": "de_DE",
+   "system_a": "gemma2_9b",
+   "system_b": "gemma3_12b",
+   "reference_verdict": {
+    "sign": -1,
+    "significant": false
+   },
+   "baseline_verdict": {
+    "sign": -1,
+    "significant": false
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "de_DE",
+   "system_a": "gemma2_9b",
+   "system_b": "aya_8b",
+   "reference_verdict": {
+    "sign": -1,
+    "significant": false
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": false
+   },
+   "verdict_changed": true,
+   "sign_changed": true,
+   "n_segments": 250
+  },
+  {
+   "lp": "de_DE",
+   "system_a": "gemma2_9b",
+   "system_b": "qwen25_7b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "de_DE",
+   "system_a": "gemma2_9b",
+   "system_b": "llama31_8b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "de_DE",
+   "system_a": "gemma3_12b",
+   "system_b": "aya_8b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": false
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": false
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "de_DE",
+   "system_a": "gemma3_12b",
+   "system_b": "qwen25_7b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "de_DE",
+   "system_a": "gemma3_12b",
+   "system_b": "llama31_8b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "de_DE",
+   "system_a": "aya_8b",
+   "system_b": "qwen25_7b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "de_DE",
+   "system_a": "aya_8b",
+   "system_b": "llama31_8b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "de_DE",
+   "system_a": "qwen25_7b",
+   "system_b": "llama31_8b",
+   "reference_verdict": {
+    "sign": -1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": -1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "ja_JP",
+   "system_a": "gemma2_9b",
+   "system_b": "gemma3_12b",
+   "reference_verdict": {
+    "sign": -1,
+    "significant": false
+   },
+   "baseline_verdict": {
+    "sign": -1,
+    "significant": false
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "ja_JP",
+   "system_a": "gemma2_9b",
+   "system_b": "aya_8b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": false
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": false
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "ja_JP",
+   "system_a": "gemma2_9b",
+   "system_b": "qwen25_7b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "ja_JP",
+   "system_a": "gemma2_9b",
+   "system_b": "llama31_8b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "ja_JP",
+   "system_a": "gemma3_12b",
+   "system_b": "aya_8b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": false
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": false
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "ja_JP",
+   "system_a": "gemma3_12b",
+   "system_b": "qwen25_7b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "ja_JP",
+   "system_a": "gemma3_12b",
+   "system_b": "llama31_8b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "ja_JP",
+   "system_a": "aya_8b",
+   "system_b": "qwen25_7b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "ja_JP",
+   "system_a": "aya_8b",
+   "system_b": "llama31_8b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "ja_JP",
+   "system_a": "qwen25_7b",
+   "system_b": "llama31_8b",
+   "reference_verdict": {
+    "sign": -1,
+    "significant": false
+   },
+   "baseline_verdict": {
+    "sign": -1,
+    "significant": false
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "is_IS",
+   "system_a": "gemma2_9b",
+   "system_b": "gemma3_12b",
+   "reference_verdict": {
+    "sign": -1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": -1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "is_IS",
+   "system_a": "gemma2_9b",
+   "system_b": "aya_8b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "is_IS",
+   "system_a": "gemma2_9b",
+   "system_b": "qwen25_7b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "is_IS",
+   "system_a": "gemma2_9b",
+   "system_b": "llama31_8b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "is_IS",
+   "system_a": "gemma3_12b",
+   "system_b": "aya_8b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "is_IS",
+   "system_a": "gemma3_12b",
+   "system_b": "qwen25_7b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "is_IS",
+   "system_a": "gemma3_12b",
+   "system_b": "llama31_8b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "is_IS",
+   "system_a": "aya_8b",
+   "system_b": "qwen25_7b",
+   "reference_verdict": {
+    "sign": -1,
+    "significant": false
+   },
+   "baseline_verdict": {
+    "sign": -1,
+    "significant": false
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "is_IS",
+   "system_a": "aya_8b",
+   "system_b": "llama31_8b",
+   "reference_verdict": {
+    "sign": -1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": -1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "is_IS",
+   "system_a": "qwen25_7b",
+   "system_b": "llama31_8b",
+   "reference_verdict": {
+    "sign": -1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": -1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "sw_KE",
+   "system_a": "gemma2_9b",
+   "system_b": "gemma3_12b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": false
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": false
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "sw_KE",
+   "system_a": "gemma2_9b",
+   "system_b": "aya_8b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "sw_KE",
+   "system_a": "gemma2_9b",
+   "system_b": "qwen25_7b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "sw_KE",
+   "system_a": "gemma2_9b",
+   "system_b": "llama31_8b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "sw_KE",
+   "system_a": "gemma3_12b",
+   "system_b": "aya_8b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "sw_KE",
+   "system_a": "gemma3_12b",
+   "system_b": "qwen25_7b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "sw_KE",
+   "system_a": "gemma3_12b",
+   "system_b": "llama31_8b",
+   "reference_verdict": {
+    "sign": 1,
+    "significant": false
+   },
+   "baseline_verdict": {
+    "sign": 1,
+    "significant": false
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "sw_KE",
+   "system_a": "aya_8b",
+   "system_b": "qwen25_7b",
+   "reference_verdict": {
+    "sign": -1,
+    "significant": false
+   },
+   "baseline_verdict": {
+    "sign": -1,
+    "significant": false
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "sw_KE",
+   "system_a": "aya_8b",
+   "system_b": "llama31_8b",
+   "reference_verdict": {
+    "sign": -1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": -1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  },
+  {
+   "lp": "sw_KE",
+   "system_a": "qwen25_7b",
+   "system_b": "llama31_8b",
+   "reference_verdict": {
+    "sign": -1,
+    "significant": true
+   },
+   "baseline_verdict": {
+    "sign": -1,
+    "significant": true
+   },
+   "verdict_changed": false,
+   "sign_changed": false,
+   "n_segments": 250
+  }
+ ]
+}
