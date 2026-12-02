@@ -13,7 +13,7 @@ PY=${PY:-/nobackup/autodelete/usr/it238/research_lab/vllm-pr-check/.venv/bin/pyt
 VLLM=${VLLM:-/nobackup/autodelete/usr/it238/research_lab/vllm-pr-check/.venv/bin/vllm}
 HF_HOME=${HF_HOME:-/nobackup/autodelete/usr/it238/hf_lmeval}
 DATA_ROOT=${DATA_ROOT:-/nobackup/autodelete/usr/it238/research_lab/data/core_pr_serving}
-RESULT_ROOT=$ROOT/results/validation/core_pr_serving
+RESULT_ROOT=${RESULT_ROOT:-$ROOT/results/validation/core_pr_serving}
 TAG=${TAG:?set TAG}
 MODEL=${MODEL:?set MODEL}
 TP=${TP:?set TP}
@@ -57,23 +57,33 @@ echo "BASE $BASE_SHA ($BASE_SRC)"
 echo "PR   $PR_SHA ($PR_SRC)"
 "$PY" -c 'import torch,vllm; print("runtime", torch.__version__, vllm.__file__, vllm.__version__)'
 
-# Exercise the actual PR implementation on this GPU before measuring. The
-# shape is an untuned Qwen2.5-7B bf16 projection; only the generic fallback
-# should return BLOCK_SIZE_K=128 here.
+# Exercise the actual PR implementation on this GPU before measuring.
+# PREFLIGHT=hopper-generic (default): an untuned Qwen2.5-7B bf16 projection must
+# get the generic fallback (BLOCK_SIZE_K=128). PREFLIGHT=ampere: the GPU must map
+# to the "ampere" family and a tuned shape (4096x4096) must get its table entry.
 env -u VLLM_USE_BREAKABLE_CUDAGRAPH OPENSSL_CONF=/dev/null HF_HOME="$HF_HOME" \
-  HF_HUB_OFFLINE=1 VLLM_BATCH_INVARIANT=1 PYTHONPATH="$PR_SRC" "$PY" - <<'PY' | tee "$OUT/pr_preflight.log"
+  HF_HUB_OFFLINE=1 VLLM_BATCH_INVARIANT=1 PREFLIGHT="${PREFLIGHT:-hopper-generic}" PYTHONPATH="$PR_SRC" "$PY" - <<'PY' | tee "$OUT/pr_preflight.log"
+import os
 import torch
 from vllm.model_executor.determinism import batch_invariant_configs as bi
 from vllm.platforms import current_platform
 
+mode = os.environ["PREFLIGHT"]
 family = bi._get_tuned_matmul_arch_family(current_platform.get_device_capability())
-assert family == "hopper", family
 bi.resolve_tuned_matmul_configs()
 default = {"BLOCK_SIZE_M": 128, "BLOCK_SIZE_N": 128, "BLOCK_SIZE_K": 64,
            "GROUP_SIZE_M": 8, "num_warps": 4, "num_stages": 3}
-cfg = bi._get_matmul_config(4, 4608, 3584, torch.bfloat16, default)
-assert cfg is not default and cfg["BLOCK_SIZE_K"] == 128, cfg
-print("PASS PR generic fallback", cfg, flush=True)
+if mode == "ampere":
+    assert family == "ampere", family
+    entry = bi._BATCH_INVARIANT_MATMUL_TUNED_CONFIGS["ampere"][(4096, 4096)]
+    cfg = bi._get_matmul_config(1, 4096, 4096, torch.bfloat16, default)
+    assert cfg is not default and cfg["BLOCK_SIZE_K"] == entry.block_k, cfg
+    print("PASS PR ampere table", cfg, flush=True)
+else:
+    assert family == "hopper", family
+    cfg = bi._get_matmul_config(4, 4608, 3584, torch.bfloat16, default)
+    assert cfg is not default and cfg["BLOCK_SIZE_K"] == 128, cfg
+    print("PASS PR generic fallback", cfg, flush=True)
 PY
 
 workloads=(

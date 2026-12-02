@@ -34,6 +34,8 @@ ap.add_argument("--buckets", help="comma-separated M buckets (default: the exist
 ap.add_argument("--block-k", type=int, help="fix BLOCK_K (when extending an existing entry)")
 ap.add_argument("--reuse", help="BLOCK_M,BLOCK_N,num_warps,num_stages of the entry's current largest bucket, timed as a baseline")
 ap.add_argument("--check-max-m", type=int, default=8192)
+ap.add_argument("--family", default="hopper",
+                help="tuned-table family to install entries under for --check; the current GPU is mapped to it")
 ap.add_argument("--check-only", action="store_true",
                 help="no tuning: bitwise check of the table vLLM already has (e.g. a source tree on PYTHONPATH), nothing installed")
 a = ap.parse_args()
@@ -44,10 +46,11 @@ if a.buckets:
 BLOCK_KS = (a.block_k,) if a.block_k else (64, 128)
 REUSE = [int(v) for v in a.reuse.split(",")] if a.reuse else None
 SPACE = list(itertools.product((16, 32, 64, 128), (32, 64, 128, 256), (4, 8), (2, 3, 4, 5)))
-SMEM = 227 * 1024
+SMEM = None  # set from the device below (227 KB on H100, about 163 KB on A100)
 if a.quick:
     BUCKETS, SPACE = (1, 32, 256), [(16, 64, 4, 3), (64, 128, 4, 3), (128, 128, 8, 3)]
 dev = torch.device("cuda")
+SMEM = torch.cuda.get_device_properties(dev).shared_memory_per_block_optin
 dt = torch.bfloat16  # vLLM uses the tuned table for bf16 only
 orig_get = bi._get_matmul_config
 
@@ -115,7 +118,8 @@ def tune_shape(n, k):
 
 
 def install(entries):
-    table = bc._BATCH_INVARIANT_MATMUL_TUNED_CONFIGS.setdefault("hopper", {})
+    table = bc._BATCH_INVARIANT_MATMUL_TUNED_CONFIGS.setdefault(a.family, {})
+    bc._get_tuned_matmul_arch_family = lambda capability: a.family  # e.g. A100 maps to no family upstream
     for e in entries:
         table[(e["n"], e["k"])] = bc._MatmulShapeConfig(
             block_k=e["block_k"], m_buckets=tuple((b[0], bc._MatmulMConfig(*b[1:])) for b in e["m_buckets"]))
@@ -130,6 +134,11 @@ def check(entries):
     ms = list(range(1, 1025)) + list(range(1040, 8193, 16)) + list(range(8256, a.check_max_m + 1, 64))
     if a.quick:
         ms = list(range(1, 40)) + [255, 256, 257, 1024]
+    bc.resolve_tuned_matmul_configs()
+    if not a.check_only:
+        e0 = entries[0]
+        got = bc._get_matmul_config(1, e0["n"], e0["k"], dt, {})
+        assert got and got["BLOCK_SIZE_K"] == e0["block_k"], got  # the check really uses the tuned table
     out = {}
     for e in entries:
         n, k = e["n"], e["k"]
@@ -157,7 +166,7 @@ def check(entries):
 
 
 shapes = [tuple(int(v) for v in s.split("x")) for s in a.shapes.split(";")]
-print("torch", torch.__version__, "gpu", torch.cuda.get_device_name(), flush=True)
+print("torch", torch.__version__, "gpu", torch.cuda.get_device_name(), "smem_optin", SMEM, "family", a.family, flush=True)
 t0 = time.time()
 entries = []
 if a.check_only:
