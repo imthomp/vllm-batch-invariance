@@ -1,0 +1,23 @@
+{
+ "task": "judge",
+ "model": "Qwen/Qwen2.5-72B-Instruct",
+ "cond": "C4",
+ "bi": "1",
+ "engine": {
+  "max_num_seqs": 256,
+  "max_num_batched_tokens": 512,
+  "enable_chunked_prefill": true
+ },
+ "n_items": 5000,
+ "n_total": 5000,
+ "gen_seconds": 443.24883365631104,
+ "output_tokens": 491675,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "vllm": "dev",
+ "vllm_src": "/home/it238/vllm-generic-default",
+ "job": "15792044",
+ "limit": 0,
+ "prompt": "A",
+ "tp": 4,
+ "n_gpus": 4
+}
