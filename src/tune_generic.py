@@ -30,8 +30,8 @@ BLOCK_KS = (64, 128)
 SPACE = list(itertools.product((16, 32, 64, 128), (32, 64, 128, 256), (4, 8), (2, 3, 4, 5)))
 if a.quick:
     BUCKETS, SPACE = (1, 32, 256), [(16, 64, 4, 3), (64, 128, 4, 3), (128, 128, 8, 3)]
-SMEM = 227 * 1024
 dev, dt = torch.device("cuda"), torch.bfloat16
+SMEM = torch.cuda.get_device_properties(dev).shared_memory_per_block_optin  # 227 KB on H100, about 163 KB on A100
 orig_get = bi._get_matmul_config
 parse = lambda s: [tuple(int(v) for v in x.split("x")) for x in s.split(";")]
 train, test = parse(a.train), parse(a.test)
@@ -50,7 +50,7 @@ def candidates(m, bk):
     return [c for c in SPACE if c[3] * (c[0] * bk + bk * c[1]) * 2 <= SMEM and not (c[0] > 16 and c[0] > 4 * m)]
 
 
-print("torch", torch.__version__, "gpu", torch.cuda.get_device_name(), flush=True)
+print("torch", torch.__version__, "gpu", torch.cuda.get_device_name(), "smem_optin", SMEM, flush=True)
 t0 = time.time()
 grid = {}  # (shape, bk, m) -> {cand: ms}; plus default times
 default = {}
