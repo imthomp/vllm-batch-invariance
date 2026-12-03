@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Score the better-default experiment against PROTOCOL.md "Better default".
 
-Usage: python src/score_generic.py [--from <job output dir>] [--merge]
+Usage: python src/score_generic.py [--from <job output dir>] [--tags q25gen2,g2gen2]
+       [--prefix <stats prefix>] [--merge]
 --from copies generic.json, the decode JSONs/logs, the crossover JSONL (gzipped) and its log into results/generic.
+(Use --prefix for a new GPU family or experiment so its keys cannot overwrite the H100 generic/generic2 SSOT entries.)
 (1) held-out bitwise check: 0 rows differ; (2) Qwen2.5-7B crossover with the generic default: 0 of 30 requests mismatch,
 generic marker logged; (3) Qwen2.5-7B decode loss at batch 32 (1 - t_off / t_mode, medians over three jobs): the generic
 default recovers at least 75% of the stock-to-tuned gap, (stock - generic) / (stock - tuned) >= 0.75.
@@ -21,7 +23,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DST = Path(os.environ.get("VBI_DST", ROOT / "results" / "generic"))
 # --tags q25gen2,g2gen2 scores the rerun (breakable CUDA graphs + the stock-with-breakable control "onbreak")
 TQ, TG = (sys.argv[sys.argv.index("--tags") + 1].split(",") if "--tags" in sys.argv else ["q25gen", "g2gen"])
-PFX = "generic2" if "--tags" in sys.argv else "generic"
+PFX = (sys.argv[sys.argv.index("--prefix") + 1] if "--prefix" in sys.argv
+       else "generic2" if "--tags" in sys.argv else "generic")
+if not PFX or any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-" for c in PFX):
+    raise SystemExit(f"invalid --prefix {PFX!r}")
 if "--from" in sys.argv:
     src = sys.argv[sys.argv.index("--from") + 1]
     DST.mkdir(parents=True, exist_ok=True)
