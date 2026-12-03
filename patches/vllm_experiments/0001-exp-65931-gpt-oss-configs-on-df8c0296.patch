@@ -1,0 +1,98 @@
+From bb922e610ef6f242a6da2d61cc8724a4ef6b1ef8 Mon Sep 17 00:00:00 2001
+From: Imthomp <it238@byu.edu>
+Date: Mon, 16 Nov 2026 22:37:44 -0700
+Subject: [PATCH 1/3] exp: #65931 gpt-oss configs on df8c0296
+
+---
+ .../determinism/batch_invariant_configs.py    | 75 +++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+
+diff --git a/vllm/model_executor/determinism/batch_invariant_configs.py b/vllm/model_executor/determinism/batch_invariant_configs.py
+index 63cc0c3c52..9e3e5e7e57 100644
+--- a/vllm/model_executor/determinism/batch_invariant_configs.py
++++ b/vllm/model_executor/determinism/batch_invariant_configs.py
+@@ -299,6 +299,81 @@ _BATCH_INVARIANT_MATMUL_TUNED_CONFIGS: dict[
+                 (2048, _MatmulMConfig(128, 128, 4, 3)),
+             ),
+         ),
++        (5120, 2880): _MatmulShapeConfig(  # gpt-oss-20b qkv_proj
++            block_k=128,
++            m_buckets=(
++                (1, _MatmulMConfig(16, 64, 4, 5)),
++                (4, _MatmulMConfig(16, 64, 4, 5)),
++                (8, _MatmulMConfig(16, 64, 4, 5)),
++                (16, _MatmulMConfig(16, 64, 4, 5)),
++                (32, _MatmulMConfig(32, 64, 8, 5)),
++                (64, _MatmulMConfig(64, 64, 4, 5)),
++                (256, _MatmulMConfig(128, 128, 4, 3)),
++                (512, _MatmulMConfig(64, 128, 4, 4)),
++                (1024, _MatmulMConfig(64, 128, 4, 4)),
++                (2048, _MatmulMConfig(128, 128, 4, 3)),
++            ),
++        ),
++        (2880, 4096): _MatmulShapeConfig(  # gpt-oss-20b o_proj
++            block_k=128,
++            m_buckets=(
++                (1, _MatmulMConfig(16, 64, 4, 5)),
++                (4, _MatmulMConfig(16, 32, 4, 5)),
++                (8, _MatmulMConfig(16, 32, 4, 5)),
++                (16, _MatmulMConfig(16, 32, 4, 5)),
++                (32, _MatmulMConfig(32, 32, 4, 5)),
++                (64, _MatmulMConfig(64, 32, 4, 5)),
++                (256, _MatmulMConfig(64, 128, 4, 4)),
++                (512, _MatmulMConfig(128, 128, 4, 3)),
++                (1024, _MatmulMConfig(128, 64, 4, 4)),
++                (2048, _MatmulMConfig(128, 128, 4, 3)),
++            ),
++        ),
++        (201088, 2880): _MatmulShapeConfig(  # gpt-oss-20b lm_head
++            block_k=64,
++            m_buckets=(
++                (1, _MatmulMConfig(16, 128, 8, 5)),
++                (4, _MatmulMConfig(16, 128, 8, 5)),
++                (8, _MatmulMConfig(16, 128, 8, 5)),
++                (16, _MatmulMConfig(16, 128, 8, 5)),
++                (32, _MatmulMConfig(32, 128, 4, 5)),
++                (64, _MatmulMConfig(64, 128, 4, 5)),
++                (256, _MatmulMConfig(128, 256, 8, 4)),
++                (512, _MatmulMConfig(128, 256, 8, 3)),
++                (1024, _MatmulMConfig(128, 256, 8, 3)),
++                (2048, _MatmulMConfig(128, 256, 8, 3)),
++            ),
++        ),
++        (32, 2880): _MatmulShapeConfig(  # gpt-oss-20b MoE router
++            block_k=128,
++            m_buckets=(
++                (1, _MatmulMConfig(16, 32, 4, 5)),
++                (4, _MatmulMConfig(16, 32, 4, 5)),
++                (8, _MatmulMConfig(16, 32, 4, 5)),
++                (16, _MatmulMConfig(16, 32, 4, 5)),
++                (32, _MatmulMConfig(16, 32, 4, 5)),
++                (64, _MatmulMConfig(16, 32, 4, 5)),
++                (256, _MatmulMConfig(16, 32, 4, 5)),
++                (512, _MatmulMConfig(16, 32, 4, 5)),
++                (1024, _MatmulMConfig(16, 32, 4, 5)),
++                (2048, _MatmulMConfig(16, 32, 4, 5)),
++            ),
++        ),
++        (128, 2880): _MatmulShapeConfig(  # gpt-oss-120b MoE router
++            block_k=128,
++            m_buckets=(
++                (1, _MatmulMConfig(16, 32, 4, 4)),
++                (4, _MatmulMConfig(16, 32, 4, 5)),
++                (8, _MatmulMConfig(16, 32, 4, 5)),
++                (16, _MatmulMConfig(16, 32, 4, 5)),
++                (32, _MatmulMConfig(16, 32, 4, 5)),
++                (64, _MatmulMConfig(16, 32, 4, 5)),
++                (256, _MatmulMConfig(16, 32, 4, 5)),
++                (512, _MatmulMConfig(16, 32, 4, 5)),
++                (1024, _MatmulMConfig(64, 32, 4, 5)),
++                (2048, _MatmulMConfig(64, 32, 4, 5)),
++            ),
++        ),
+     },
+     "blackwell": {
+         (12288, 2048): _MatmulShapeConfig(
+-- 
+2.52.0
+

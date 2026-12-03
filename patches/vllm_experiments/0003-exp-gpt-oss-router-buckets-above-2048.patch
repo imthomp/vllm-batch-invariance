@@ -1,0 +1,36 @@
+From dfe9e0d98eb6e6c8ba9cb96667abba6550f5b030 Mon Sep 17 00:00:00 2001
+From: Imthomp <it238@byu.edu>
+Date: Tue, 17 Nov 2026 15:23:28 -0700
+Subject: [PATCH 3/3] exp: gpt-oss router buckets above 2048
+
+---
+ vllm/model_executor/determinism/batch_invariant_configs.py | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/vllm/model_executor/determinism/batch_invariant_configs.py b/vllm/model_executor/determinism/batch_invariant_configs.py
+index 9e3e5e7e57..4e1d4b203a 100644
+--- a/vllm/model_executor/determinism/batch_invariant_configs.py
++++ b/vllm/model_executor/determinism/batch_invariant_configs.py
+@@ -357,6 +357,9 @@ _BATCH_INVARIANT_MATMUL_TUNED_CONFIGS: dict[
+                 (512, _MatmulMConfig(16, 32, 4, 5)),
+                 (1024, _MatmulMConfig(16, 32, 4, 5)),
+                 (2048, _MatmulMConfig(16, 32, 4, 5)),
++                (4096, _MatmulMConfig(64, 32, 4, 5)),
++                (8192, _MatmulMConfig(64, 32, 4, 5)),
++                (16384, _MatmulMConfig(64, 32, 4, 5)),
+             ),
+         ),
+         (128, 2880): _MatmulShapeConfig(  # gpt-oss-120b MoE router
+@@ -372,6 +375,9 @@ _BATCH_INVARIANT_MATMUL_TUNED_CONFIGS: dict[
+                 (512, _MatmulMConfig(16, 32, 4, 5)),
+                 (1024, _MatmulMConfig(64, 32, 4, 5)),
+                 (2048, _MatmulMConfig(64, 32, 4, 5)),
++                (4096, _MatmulMConfig(64, 64, 4, 5)),
++                (8192, _MatmulMConfig(64, 128, 4, 4)),
++                (16384, _MatmulMConfig(64, 128, 4, 4)),
+             ),
+         ),
+     },
+-- 
+2.52.0
+

@@ -8,7 +8,7 @@ set -euo pipefail
 
 ROOT=${ROOT:-/home/it238/projects/vllm-batch-invariance}
 BASE_SRC=${BASE_SRC:?set BASE_SRC to a base vLLM source tree (the old ~/vllm-generic-base df8c0296 worktree was removed 2026-12-02)}
-PR_SRC=${PR_SRC:-/home/it238/tools/vllm/vllm}
+PR_SRC=${PR_SRC:-/home/it238/tools/vllm}
 PY=${PY:-/nobackup/autodelete/usr/it238/research_lab/vllm-pr-check/.venv/bin/python}
 VLLM=${VLLM:-/nobackup/autodelete/usr/it238/research_lab/vllm-pr-check/.venv/bin/vllm}
 HF_HOME=${HF_HOME:-/nobackup/autodelete/usr/it238/hf_lmeval}
