@@ -30,7 +30,9 @@ if not PFX or any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
 if "--from" in sys.argv:
     src = sys.argv[sys.argv.index("--from") + 1]
     DST.mkdir(parents=True, exist_ok=True)
-    for f in glob.glob(f"{src}/generic.json") + glob.glob(f"{src}/decode_*") + glob.glob(f"{src}/cross_*.log") + glob.glob(f"{src}/*.out"):
+    files = (glob.glob(f"{src}/generic.json") + glob.glob(f"{src}/tuned*.json")
+             + glob.glob(f"{src}/decode_*") + glob.glob(f"{src}/cross_*.log") + glob.glob(f"{src}/*.out"))
+    for f in files:
         shutil.copy(f, DST)
     for f in glob.glob(f"{src}/cross_*.jsonl"):
         with open(f, "rb") as fi, gzip.open(DST / (os.path.basename(f) + ".gz"), "wb") as fo:
