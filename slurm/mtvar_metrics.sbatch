@@ -11,7 +11,7 @@
 # the metric batch-size side measure. Usage: sbatch --job-name=VL_mt_metrics --export=ALL,ROOT_IN=<translate dir> slurm/mtvar_metrics.sbatch
 set -euo pipefail
 ROOT=${ROOT:-/home/it238/projects/vllm-batch-invariance}
-MQM=/home/it238/projects/multilingual-mqm-benchmark/multilingual-mqm-benchmark
+MQM=/home/it238/projects/amana-mt/amana-mt
 ROOT_IN=${ROOT_IN:?}
 OUT=${OUT:-$ROOT/results/validation/mtvar}
 mkdir -p "$OUT"

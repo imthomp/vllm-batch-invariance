@@ -15,7 +15,7 @@ from pathlib import Path
 
 import torch
 
-MQM_REPO = Path("/home/it238/projects/multilingual-mqm-benchmark/multilingual-mqm-benchmark/src")
+MQM_REPO = Path("/home/it238/projects/amana-mt/amana-mt/src")
 COMET22 = "Unbabel/wmt22-comet-da"
 KIWI = "Unbabel/wmt23-cometkiwi-da-xl"
 NO_COMET = {"zu_ZA"}
