@@ -21,6 +21,7 @@ import time
 import torch
 import torch.nn.functional as F
 import triton.testing
+from smem import may_fit
 
 import vllm.model_executor.determinism.batch_invariant as bi
 import vllm.model_executor.determinism.batch_invariant_configs as bc
@@ -85,7 +86,7 @@ def tune_shape(n, k):
             xm = x[:m]
             best = None
             for bm, bn, nw, ns in SPACE:
-                if ns * (bm * bk + bk * bn) * 2 > SMEM or (bm > 16 and bm > 4 * m):
+                if not may_fit(bm, bn, bk, ns, SMEM) or (bm > 16 and bm > 4 * m):
                     continue
                 cfg = {"BLOCK_SIZE_M": bm, "BLOCK_SIZE_N": bn, "BLOCK_SIZE_K": bk, "GROUP_SIZE_M": 8,
                        "num_warps": nw, "num_stages": ns}

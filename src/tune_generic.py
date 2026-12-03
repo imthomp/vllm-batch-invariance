@@ -15,6 +15,7 @@ import time
 
 import torch
 import triton.testing
+from smem import may_fit
 
 import vllm.model_executor.determinism.batch_invariant as bi
 
@@ -47,7 +48,7 @@ def bench(f):
 
 
 def candidates(m, bk):
-    return [c for c in SPACE if c[3] * (c[0] * bk + bk * c[1]) * 2 <= SMEM and not (c[0] > 16 and c[0] > 4 * m)]
+    return [c for c in SPACE if may_fit(c[0], c[1], bk, c[3], SMEM) and not (c[0] > 16 and c[0] > 4 * m)]
 
 
 print("torch", torch.__version__, "gpu", torch.cuda.get_device_name(), "smem_optin", SMEM, flush=True)

@@ -1,0 +1,232 @@
+{
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "triton": "3.8.0",
+ "smem_optin": 166912,
+ "rows": [
+  {
+   "cfg": [
+    128,
+    128,
+    128,
+    4,
+    2
+   ],
+   "filter_bytes": 131072,
+   "filter_keeps": true,
+   "runs": true,
+   "max_abs_err": 0.0155487060546875,
+   "shared_bytes": [
+    81920
+   ]
+  },
+  {
+   "cfg": [
+    128,
+    128,
+    128,
+    4,
+    3
+   ],
+   "filter_bytes": 196608,
+   "filter_keeps": false,
+   "runs": true,
+   "max_abs_err": 0.0155487060546875,
+   "shared_bytes": [
+    147456
+   ]
+  },
+  {
+   "cfg": [
+    128,
+    128,
+    128,
+    4,
+    4
+   ],
+   "filter_bytes": 262144,
+   "filter_keeps": false,
+   "runs": false,
+   "error": "OutOfResources: out of resource: shared memory, Required: 212992, Hardware limit: 166912. Reducing block sizes or `num_stages` may help."
+  },
+  {
+   "cfg": [
+    128,
+    128,
+    128,
+    4,
+    5
+   ],
+   "filter_bytes": 327680,
+   "filter_keeps": false,
+   "runs": false,
+   "error": "OutOfResources: out of resource: shared memory, Required: 278528, Hardware limit: 166912. Reducing block sizes or `num_stages` may help."
+  },
+  {
+   "cfg": [
+    128,
+    128,
+    64,
+    4,
+    3
+   ],
+   "filter_bytes": 98304,
+   "filter_keeps": true,
+   "runs": true,
+   "max_abs_err": 0.0155487060546875,
+   "shared_bytes": [
+    81920
+   ]
+  },
+  {
+   "cfg": [
+    128,
+    128,
+    64,
+    4,
+    4
+   ],
+   "filter_bytes": 131072,
+   "filter_keeps": true,
+   "runs": true,
+   "max_abs_err": 0.0155487060546875,
+   "shared_bytes": [
+    114688
+   ]
+  },
+  {
+   "cfg": [
+    128,
+    128,
+    64,
+    4,
+    5
+   ],
+   "filter_bytes": 163840,
+   "filter_keeps": true,
+   "runs": true,
+   "max_abs_err": 0.0155487060546875,
+   "shared_bytes": [
+    147456
+   ]
+  },
+  {
+   "cfg": [
+    128,
+    128,
+    64,
+    4,
+    6
+   ],
+   "filter_bytes": 196608,
+   "filter_keeps": false,
+   "runs": false,
+   "error": "OutOfResources: out of resource: shared memory, Required: 180224, Hardware limit: 166912. Reducing block sizes or `num_stages` may help."
+  },
+  {
+   "cfg": [
+    64,
+    64,
+    128,
+    4,
+    3
+   ],
+   "filter_bytes": 98304,
+   "filter_keeps": true,
+   "runs": true,
+   "max_abs_err": 0.0155487060546875,
+   "shared_bytes": [
+    73728
+   ]
+  },
+  {
+   "cfg": [
+    64,
+    64,
+    128,
+    4,
+    4
+   ],
+   "filter_bytes": 131072,
+   "filter_keeps": true,
+   "runs": true,
+   "max_abs_err": 0.0155487060546875,
+   "shared_bytes": [
+    106496
+   ]
+  },
+  {
+   "cfg": [
+    64,
+    64,
+    128,
+    4,
+    5
+   ],
+   "filter_bytes": 163840,
+   "filter_keeps": true,
+   "runs": true,
+   "max_abs_err": 0.0155487060546875,
+   "shared_bytes": [
+    139264
+   ]
+  },
+  {
+   "cfg": [
+    64,
+    64,
+    128,
+    4,
+    6
+   ],
+   "filter_bytes": 196608,
+   "filter_keeps": false,
+   "runs": false,
+   "error": "OutOfResources: out of resource: shared memory, Required: 172032, Hardware limit: 166912. Reducing block sizes or `num_stages` may help."
+  },
+  {
+   "cfg": [
+    128,
+    64,
+    128,
+    4,
+    3
+   ],
+   "filter_bytes": 147456,
+   "filter_keeps": true,
+   "runs": true,
+   "max_abs_err": 0.0155487060546875,
+   "shared_bytes": [
+    114688
+   ]
+  },
+  {
+   "cfg": [
+    128,
+    64,
+    128,
+    4,
+    4
+   ],
+   "filter_bytes": 196608,
+   "filter_keeps": false,
+   "runs": true,
+   "max_abs_err": 0.0155487060546875,
+   "shared_bytes": [
+    163840
+   ]
+  },
+  {
+   "cfg": [
+    128,
+    64,
+    128,
+    4,
+    5
+   ],
+   "filter_bytes": 245760,
+   "filter_keeps": false,
+   "runs": false,
+   "error": "OutOfResources: out of resource: shared memory, Required: 212992, Hardware limit: 166912. Reducing block sizes or `num_stages` may help."
+  }
+ ]
+}
