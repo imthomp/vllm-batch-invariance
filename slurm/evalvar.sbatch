@@ -11,7 +11,7 @@
 set -euo pipefail
 ROOT=${ROOT:-/home/it238/projects/vllm-batch-invariance}
 VENV=${VENV:-/nobackup/autodelete/usr/it238/research_lab/vllm-pr-check/.venv}
-SRC=${SRC:-/home/it238/vllm-generic-default}   # PR #67376 tree (generic Hopper fallback; includes #65627)
+SRC=${SRC:-/home/it238/tools/vllm/vllm}   # PR #67376 tree (generic Hopper fallback; includes #65627)
 MODEL=${MODEL:?}; SHORT=${SHORT:?}; BI=${BI:?}; LIMIT=${LIMIT:-0}
 OUT_ROOT=${OUT_ROOT:-/nobackup/autodelete/usr/it238/research_lab/data/evalvar}
 OUT=$OUT_ROOT/$SHORT/bi$BI

@@ -14,7 +14,7 @@
 set -euo pipefail
 ROOT=${ROOT:-/home/it238/projects/vllm-batch-invariance}
 VENV=${VENV:-/nobackup/autodelete/usr/it238/research_lab/vllm-pr-check/.venv}
-SRC=${SRC:-/home/it238/vllm-generic-default}
+SRC=${SRC:-/home/it238/tools/vllm/vllm}
 TASK=${TASK:?}; MODEL=${MODEL:?}; SHORT=${SHORT:?}; BI=${BI:?}; LIMIT=${LIMIT:-0}; ITEMS=${ITEMS:-}
 OUT_ROOT=${OUT_ROOT:-/nobackup/autodelete/usr/it238/research_lab/data/mtvar}
 OUT=$OUT_ROOT/$TASK/$SHORT/bi$BI
