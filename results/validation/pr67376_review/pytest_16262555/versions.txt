@@ -1,0 +1,4 @@
+sel tests/v1/determinism/test_batch_invariance.py::test_online_fp8_moe_logprobs_bitwise_bs1_vs_bsN
+pr 71b997247a707919767eaf94f32c3f3ef4766e1f
+PR_EXIT=0
+MAIN_EXIT=0 (vllm 0.35.0rc1.dev86+g631cab71e)
